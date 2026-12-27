@@ -160,6 +160,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .act .step button{width:44px;height:44px}
 
 .fab{position:absolute;bottom:calc(var(--nav) + 12px);left:14px;z-index:5;border:0;background:var(--coral);color:var(--on);font-weight:700;border-radius:20px;min-height:56px;padding:0 21px;box-shadow:0 8px 24px rgba(255,107,74,.38);transition:transform .1s}
+#fab{bottom:calc(var(--nav) + 20px)}
 #fab.mini{width:56px;padding:0;font-size:30px;line-height:1}
 nav{position:absolute;left:12px;right:12px;bottom:calc(8px + var(--safe));max-width:520px;margin:0 auto;height:64px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--line);border-radius:24px;box-shadow:0 8px 28px rgba(15,25,50,.16);z-index:6;padding:5px}
 nav button{border:0;background:none;border-radius:19px;font-size:12.5px;font-weight:500;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .2s,color .2s}
@@ -168,7 +169,12 @@ nav svg{width:23px;height:23px}
 
 #tablesList{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:11px;align-items:start}
 .t{overflow:hidden;border:1.5px solid var(--c)}
-.t>button{width:100%;border:0;background:var(--cb);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;text-align:start}
+.act .btn.wide{flex:1 1 100%}.act .btn.redo{white-space:nowrap}
+.t .hd{min-height:56px;display:flex;align-items:stretch;background:var(--cb)}
+.t .hd .clr{flex:none;align-self:center;margin-inline-end:9px;min-height:44px;padding:4px 12px;border-radius:13px;border:1.5px solid var(--red);background:var(--card);color:var(--red-ink);font-size:14px;font-weight:600}
+.rm{flex:none;width:44px;height:44px;margin:-2px 0;margin-inline-end:-6px;border:0;border-radius:12px;background:none;color:var(--red-ink);font-size:17px;font-weight:700;display:grid;place-items:center}
+.rm:active{background:var(--red-bg)}
+.t .hd>button:first-child{flex:1;min-width:0;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;text-align:start}
 .t h3{margin:0;font-size:19px;overflow-wrap:anywhere}
 .tag{background:var(--c);color:var(--ct);border-radius:10px;padding:4px 10px;font-size:13.5px;font-weight:600;white-space:nowrap}
 .t .b{padding:8px 13px 11px}
@@ -177,7 +183,7 @@ nav svg{width:23px;height:23px}
 .s-res{--c:var(--orange);--cb:var(--orange-bg);--cd:var(--orange-ink);--ct:#1B2A4A}.s-closed{--c:var(--gray);--cb:var(--gray-bg);--cd:var(--gray-ink);--ct:#fff}
 .ppl{list-style:none;margin:7px 0 0;padding:0;font-size:15px}
 .ppl li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
-.ppl li span:first-child{overflow-wrap:anywhere;min-width:0}
+.ppl li{align-items:center}.ppl li span:first-child{flex:1;overflow-wrap:anywhere;min-width:0}
 .ppl .y{color:var(--green-ink);font-weight:600;white-space:nowrap}.ppl .h{color:var(--orange-ink);font-weight:600;white-space:nowrap}.ppl .w{color:var(--mut);white-space:nowrap}
 
 .back{position:fixed;inset:0;background:rgba(9,14,28,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:20;display:flex;align-items:flex-end;justify-content:center}
@@ -238,6 +244,54 @@ summary::-webkit-details-marker{display:none}summary::after{content:"▾";color:
 details ul{margin:0 0 12px;padding-inline-start:18px;font-size:15px}
 .stick{position:sticky;top:-14px;background:var(--sheet);z-index:2;margin:0 -16px 6px;padding:8px 16px;border-bottom:1px solid var(--line)}
 
+.ph{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:var(--mut);font-size:15px}
+.cb{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--solid);display:grid;place-items:center;flex:none;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.cb svg{width:21px;height:21px}.cb.wa{color:var(--green-ink)}
+.orig{display:inline-block;font-size:13.5px;color:var(--mut);margin-top:5px}
+.pc{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;padding:7px 9px;border-radius:14px;background:var(--sand);font-size:14px;color:var(--ink)}
+.pc>span{flex:1;min-width:92px;font-weight:600;line-height:1.25}.pc>span small{display:block;font-weight:500;color:var(--mut)}
+.pc .rb{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--solid);font-size:22px;line-height:1;font-weight:600;flex:none;padding:0}
+.pc .rb:disabled{opacity:.35}.pc .v{min-width:30px;text-align:center;font-size:20px;font-weight:700}.pc .v.un{color:var(--mut);font-weight:500}
+.pc .okb{min-height:44px;border-radius:13px;border:0;background:var(--green);color:#fff;font-weight:700;padding:0 13px;font-size:14.5px}
+.pc .done{color:var(--green-ink);font-weight:700;white-space:nowrap;padding:0 4px}
+.gap{background:var(--red-bg);color:var(--red-ink);border-radius:11px;padding:6px 10px;font-size:14px;font-weight:700;margin-top:7px}
+.gap small{display:block;font-weight:500;font-size:13px}
+.pcl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13.5px;color:var(--mut);padding:1px 5px}.pcl strong{color:var(--ink)}.pcl .bad{color:var(--red-ink);font-weight:700}
+.late{border:2px dashed var(--orange);border-radius:18px;padding:11px 11px 4px;margin:18px 0 10px}
+.late h3{margin:0 0 3px;font-size:16.5px;color:var(--orange-ink)}
+.late .lt{width:100%;min-height:52px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--solid);border-radius:14px;padding:7px 12px;margin-bottom:8px;text-align:start}
+.late .lt span{flex:1}.late .lt small{display:block;color:var(--mut)}
+.lg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px;margin:0 0 8px}
+.lg .ph{margin-top:5px}
+.lg .btn{height:auto;min-height:48px;line-height:1.25;margin:7px 0 0}
+.snap{border-top:1px solid var(--line);padding:10px 0}.snap small{color:var(--mut);display:block}
+/* דף חירום */
+#print{position:fixed;inset:0;z-index:60;background:#d9dce3;overflow:auto;color:#000;color-scheme:light}
+#print .pbar{position:sticky;top:0;right:0;z-index:2;display:flex;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#1B2A4A}
+#print .pbar .btn{flex:1;background:#fff;color:#1B2A4A;border:0;margin:0}#print .pbar .btn.p{background:#FF6B4A}
+.pp{width:190mm;margin:calc(10mm + 10px) auto calc(20mm + 14px);background:#fff;color:#000;padding:0;font-family:Heebo,Rubik,Arial,sans-serif;font-size:var(--pf,9pt);line-height:1.22;outline:10mm solid #fff}
+.pp h1{font-size:15pt;margin:0;line-height:1.15}.pp h2{font-size:12.5pt;margin:0 0 4px}
+.pp .ps{display:flex;flex-wrap:wrap;gap:1px 14px;border:1.2px solid #000;padding:3px 7px;margin:4px 0 6px;font-size:9pt}
+.pp .pt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:start}
+.pp .pt>div{border:1.2px solid #000;break-inside:avoid;page-break-inside:avoid}
+.pp .pt h3{margin:0;font-size:1.18em;padding:1px 4px;border-bottom:1.2px solid #000;display:flex;justify-content:space-between;gap:4px}
+.pp .pt h3 span{font-weight:500;font-size:.85em}
+.pp .pt p{margin:0;padding:0 4px;display:flex;justify-content:space-between;gap:4px;border-bottom:.5px solid #999;overflow-wrap:anywhere}.pp .pt p:last-child{border:0}
+.pp.idx{break-before:page;page-break-before:always;font-size:8.8pt}
+.pp .cols{columns:2;column-gap:7mm;column-rule:.6px solid #000}
+.pr{display:grid;grid-template-columns:1fr 12mm 13mm 25mm;gap:0 4px;border-bottom:.5px solid #888;padding:1.2px 0;break-inside:avoid;page-break-inside:avoid;overflow-wrap:anywhere}
+.pr b{font-weight:600}.pr span{text-align:center}.pr i{font-style:normal;font-size:.88em}
+.prh{display:grid;grid-template-columns:1fr 1fr;gap:7mm}.prh .pr{font-weight:700;border-bottom:1.4px solid #000}
+.pl{font-weight:800;font-size:1.15em;break-after:avoid;page-break-after:avoid;border-bottom:1.2px solid #000;margin-top:3px}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body.printing>*:not(#print){display:none!important}
+  body.printing #print{position:static;overflow:visible;background:#fff;inset:auto}
+  #print .pbar{display:none}
+  .pp{margin:0 .6mm;zoom:1!important;outline:0;width:auto}
+}
+
 /* מפה */
 #tab-map{display:flex;flex-direction:column;overflow:hidden}
 .mtop{display:flex;align-items:center;gap:8px;padding:8px 12px;flex:none;font-size:14.5px;max-width:960px;width:100%;margin:0 auto}
@@ -275,6 +329,8 @@ details ul{margin:0 0 12px;padding-inline-start:18px;font-size:15px}
 .edit .mt.np{border-style:dashed;border-color:var(--ink)}
 .mt.sel,.me.sel{outline:max(3px,calc(var(--u)*.6)) solid #ff2d87;outline-offset:3px;z-index:5}
 .mt.drag,.me.drag{z-index:7;opacity:.85;cursor:grabbing}
+.mt .cm{position:absolute;top:calc(var(--s)*-.2);left:calc(var(--s)*-.16);width:calc(var(--s)*.42);height:calc(var(--s)*.42);border-radius:50%;background:#fff;color:#11693b;font:800 calc(var(--s)*.3)/calc(var(--s)*.42) Arial,sans-serif;font-style:normal;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.mt .cm.bad{background:#c22;color:#fff}
 .mt.flash{z-index:6;outline:5px solid #ff2d87;outline-offset:4px}
 .zoom{position:absolute;right:12px;bottom:calc(var(--nav) + 10px);display:flex;flex-direction:column;gap:7px;z-index:5}
 .edit .zoom{bottom:12px}
@@ -404,6 +460,8 @@ details ul{margin:0 0 12px;padding-inline-start:18px;font-size:15px}
 </form></div>
 <input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
 <input type="file" id="bgFile" accept="image/*" hidden>
+<input type="file" id="snapFile" accept=".json,application/json" hidden>
+<div id="print" hidden></div>
 <datalist id="groups"></datalist>
 
 <script type="module">
@@ -502,13 +560,13 @@ function normalize(raw) {
   for (const [id, t] of Object.entries(raw?.tables || {})) {
     if (!t || typeof t !== 'object' || t.name === undefined || t.name === '') continue;
     s.tables[id] = {id, name:String(t.name), seats:int(t.seats), reserve:int(t.reserve), closed:!!t.closed, opened:!!t.opened,
-      x:pct(t.x), y:pct(t.y), shape:t.shape === 'rectv' ? 'rect' : SHAPES[t.shape] ? t.shape : 'round', rot:t.rot === undefined ? t.shape === 'rectv' : !!t.rot};
+      x:pct(t.x), y:pct(t.y), pc:t.pc === undefined || t.pc === null ? null : int(t.pc), pcAt:+t.pcAt || 0, pcArr:int(t.pcArr), shape:t.shape === 'rectv' ? 'rect' : SHAPES[t.shape] ? t.shape : 'round', rot:t.rot === undefined ? t.shape === 'rectv' : !!t.rot};
   }
   for (const [id, g] of Object.entries(raw?.guests || {})) {
     if (!g || typeof g !== 'object' || !g.name) continue;
     s.guests[id] = {id, name:String(g.name), phone:String(g.phone ?? ''), group:String(g.group ?? ''), count:int(g.count), kids:Math.min(int(g.kids), int(g.count)), table:g.table && s.tables[g.table] ? g.table : '',
       rsvp:RSVP[g.rsvp] ? g.rsvp : 'none', notes:foldNotes(g), arrived:int(g.arrived), arrK:Math.min(int(g.arrK), int(g.arrived)), released:!!g.released, walkin:!!g.walkin, surprise:!!g.surprise, at:g.at || 0,
-      wc:int(g.wc), wn:g.wn ? Object.fromEntries(Object.entries(g.wn).map(([k, v]) => [k, String(v)])) : Object.fromEntries(['ng', 'nm'].filter(k => g[k]).map(k => [k, flat(g[k])])), chk:!!g.chk, split:!!g.split, of:String(g.of ?? ''), ww:g.ww ? wwOf(g.ww) : null};
+      originalTable:String(g.originalTable ?? ''), wc:int(g.wc), wn:g.wn ? Object.fromEntries(Object.entries(g.wn).map(([k, v]) => [k, String(v)])) : Object.fromEntries(['ng', 'nm'].filter(k => g[k]).map(k => [k, flat(g[k])])), chk:!!g.chk, split:!!g.split, of:String(g.of ?? ''), ww:g.ww ? wwOf(g.ww) : null};
   }
   s.map = {size:Math.min(24, Math.max(5, +raw?.map?.size || 10)), bg:['hall', 'grid', 'img'].includes(raw?.map?.bg) ? raw.map.bg : '', els:[]};
   for (const [id, e] of Object.entries(raw?.map?.els || {})) {
@@ -518,10 +576,12 @@ function normalize(raw) {
 }
 // כמה כיסאות הרשומה תופסת
 const occOf = g => !g ? 0 : (g.released || g.rsvp === 'no') ? g.arrived : Math.max(g.count, g.arrived);
+// כיסאות שמורים למי שעוד לא הגיע. משתחררים רק בלחיצה מפורשת על אותו אורח
+const pendOf = g => Math.max(0, occOf(g) - g.arrived);
 const statusOf = g => g.arrived > 0 ? (g.arrived >= g.count || g.released ? 'done' : 'part') : (g.rsvp === 'no' || g.released ? 'no' : 'wait');
 
 function calc(s) {
-  const T = {}, tot = {arrived:0, arrK:0, apprK:0, free:0, regular:0, resChairs:0, resTables:0, approved:0, unassigned:0, unassignedRec:0};
+  const T = {}, tot = {arrived:0, arrK:0, apprK:0, free:0, regular:0, resChairs:0, resTables:0, approved:0, unassigned:0, unassignedRec:0, pc:0, pcT:0, pcArr:0};
   for (const t of Object.values(s.tables)) T[t.id] = {t, occ:0, arr:0, arrK:0, list:[]};
   for (const g of Object.values(s.guests)) {
     tot.arrived += g.arrived; tot.arrK += g.arrK;
@@ -533,6 +593,9 @@ function calc(s) {
   for (const x of Object.values(T)) {
     const t = x.t;
     x.cap = t.seats + t.reserve;
+    if (t.pc !== null) { tot.pc += t.pc; tot.pcT++; tot.pcArr += x.arr; }
+    x.gap = t.pc === null ? 0 : t.pc - x.arr;
+    x.pcOver = t.pc === null ? 0 : Math.max(0, t.pc - (t.closed ? 0 : t.seats));
     x.open = t.closed && (t.opened || x.occ > 0);
     x.free = t.closed ? 0 : Math.max(0, t.seats - x.occ);
     x.res = t.closed ? x.occ : Math.max(0, x.occ - t.seats);
@@ -560,7 +623,7 @@ async function connect() {
   db = api.getDatabase(appMod.initializeApp({databaseURL:DB_URL}));
   api.onValue(api.ref(db, '.info/connected'), s => { online = s.val() === true; renderSync(); renderBanner(); });
   api.onValue(api.ref(db, '.info/serverTimeOffset'), s => { clockOffset = s.val() || 0; });
-  listen(); listenBg();
+  listen(); listenBg(); listenSnaps();
 }
 function listen() {
   api.onValue(api.ref(db, 'wedding'), snap => {
@@ -748,13 +811,20 @@ function render() {
   $('evName').textContent = S.config.title || '';
   for (const b of document.querySelectorAll('nav button')) b.dataset.t === (tab === 'prep' ? 'in' : tab) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
   for (const t of ['in', 'prep', 'map', 'tables', 'set']) $('tab-' + t).hidden = t !== tab;
-  $('fab').hidden = tab === 'set' || (tab === 'map' && mapEdit);
-  $('fab').textContent = tab === 'map' ? '+' : tab === 'prep' ? '+ הוסף מוזמן' : '+ אורח לא צפוי'; $('fab').classList.toggle('mini', tab === 'map'); $('fab').setAttribute('aria-label', tab === 'prep' ? 'הוסף מוזמן' : 'אורח לא צפוי');
+  $('fab').hidden = tab !== 'in' && tab !== 'prep'; fabState();
   $('fab').dataset.act = tab === 'prep' ? 'editGuest' : 'walkin';
   put($('groups'), groups().map(g => `<option value="${esc(g)}">`).join(''));
   if (tab === 'in') renderIn(); else if (tab === 'prep') renderPrep(); else if (tab === 'map') renderMap(); else if (tab === 'tables') renderTables(); else renderSettings();
   if (sheet?.live) sheet.live();
 }
+// הכפתור הצף קיים רק בקליטה, ומתכווץ ל-+ ברגע שגוללים
+function fabState() {
+  if (tab !== 'in' && tab !== 'prep') return;
+  const f = $('fab'), mini = $('tab-' + tab).scrollTop > 40, l = tab === 'prep' ? 'הוסף מוזמן' : 'אורח לא צפוי', t = mini ? '+' : '+ ' + l;
+  if (f.textContent !== t) f.textContent = t;
+  f.classList.toggle('mini', mini); f.setAttribute('aria-label', l);
+}
+for (const t of ['in', 'prep']) $('tab-' + t).addEventListener('scroll', fabState, {passive:true});
 function renderSync() {
   const el = $('sync');
   const st = !online ? 'off' : (!ready || pending) ? '' : 'on';
@@ -774,7 +844,7 @@ function renderStats() {
   const t = C.tot, pct = t.commit ? Math.min(100, t.arrived / t.commit * 100) : 0;
   put($('stats'), `<div class="stat ${t.commit && t.arrived > t.commit ? 'warn' : ''}"><span>נקלטו / התחייבות</span><b>${t.arrived}<small> / ${t.commit}</small></b><div class="bar"><i style="width:${pct}%"></i></div><span>${t.arrived - t.arrK} מבוגרים · ${t.arrK === 1 ? 'ילד אחד' : t.arrK + ' ילדים'}</span></div>
   <div class="stat"><span>רגילים פנויים</span><b>${t.free}</b><span>כיסאות באולם</span></div>
-  <div class="stat ${t.resChairs || t.resTables ? 'warn' : ''}"><span>רזרבה שנפתחה</span><b>${t.resChairs}<small> מנות</small></b><span>${t.resTables === 1 ? 'שולחן אחד' : t.resTables + ' שולחנות'}</span></div>`);
+  <div class="stat ${t.resChairs || t.resTables ? 'warn' : ''}"><span>רזרבה שנפתחה</span><b>${t.resChairs}<small> מנות</small></b><span>${t.resTables === 1 ? 'שולחן אחד' : t.resTables + ' שולחנות'}</span></div>${t.pcT || (tab === 'tables' && C.order.length) ? `<div class="pcl"><span>סה"כ נספרו פיזית באולם: <strong>${t.pc}</strong></span><span>${t.pcT} מתוך ${C.order.length} שולחנות</span>${t.pcT && t.pc !== t.pcArr ? `<span class="bad">פער ${t.pc > t.pcArr ? '+' : '−'}${Math.abs(t.pc - t.pcArr)} מהקליטה</span>` : ''}</div>` : ''}`);
 }
 let gFilter = '';
 const inGroup = g => !gFilter || g.group === gFilter;
@@ -782,18 +852,59 @@ const gChip = () => groups().length ? `<button class="chip" data-act="gPick" ari
 const groups = () => [...new Set(Object.values(S.guests).map(g => g.group).filter(Boolean))].sort(cmp);
 const sorted = () => Object.values(S.guests).sort((a, b) => cmp(a.name, b.name));
 
-function match(q) {
-  const raw = q.trim();
-  if (!raw) return () => true;
+/* חיפוש: מדויק, אחר כך כתיב קרוב (ו/י, אותיות שנשמעות אותו דבר), ורק אם אין כלום גם טעות הקלדה */
+const SND = {ט:'ת', ק:'כ', ח:'כ', ע:'א', ה:'א', ס:'ש'};
+const skel = w => w[0] + w.slice(1).replace(/[וי]/g, '');
+const snd = w => skel(w).replace(/[טקחעהס]/g, c => SND[c]);
+const keyCache = new WeakMap();
+function keysOf(g) {
+  let k = keyCache.get(g); if (k) return k;
+  const tn = g.table ? S.tables[g.table].name : '', nm = norm(g.name + ' ' + g.group), hay = norm(g.name + ' ' + g.group + ' ' + g.notes + (g.wc ? ' נגישות כיסא גלגלים' : '') + ' ' + tn), tok = nm.split(' ').filter(Boolean);
+  k = {hay, tight:nm.replace(/ /g, ''), tk:tableKey(tn), ph:normPhone(g.phone), tok, sk:tok.map(skel), sn:tok.map(snd)};
+  keyCache.set(g, k); return k;
+}
+// מרחק עריכה עד max, כולל החלפת סדר של שתי אותיות סמוכות
+function near1(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let p2 = [], p = Array.from({length:b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const c = [i]; let lo = i;
+    for (let j = 1; j <= b.length; j++) {
+      c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      lo = Math.min(lo, c[j]);
+    }
+    if (lo > max) return false;
+    p2 = p; p = c;
+  }
+  return p[b.length] <= max;
+}
+function wordTier(w, k) {
+  if (/^\d+$/.test(w)) return k.tk === String(+w) || k.tk.split(' ').includes(w) || (w.length >= 3 && k.ph.includes(w)) ? 0 : 9;
+  if (k.hay.includes(w)) return 0;
+  if (w.length < 2) return 9;
+  const a = skel(w), b = snd(w), eq = (q, t) => q.length > 2 ? t.startsWith(q) : t === q;
+  if (w.length > 2 && a.length > 1 && (k.sk.some(t => eq(a, t)) || k.sn.some(t => eq(b, t)))) return 1;
+  if (w.length < 3) return 9;
+  const max = w.length > 7 ? 2 : 1;
+  return k.tok.some(t => t.length > 2 && (near1(w, t, max) || (w.length > 3 && [-1, 0, 1].some(d => near1(w, t.slice(0, w.length + d), 1))))) ? 2 : 9;
+}
+function search(list, q) {
+  const raw = q.trim(); if (!raw) return list;
   if (/^[\d\s\-+()]+$/.test(raw) && raw.replace(/\D/g, '').length >= 4) {
     let d = raw.replace(/\D/g, ''); if (d.startsWith('972')) d = d.slice(3);
-    return g => normPhone(g.phone).includes(d);
+    return list.filter(g => normPhone(g.phone).includes(d));
   }
-  const words = norm(raw).split(' ').filter(w => w && w !== 'שולחנ');
-  return g => {
-    const tn = g.table ? S.tables[g.table].name : '', tk = tableKey(tn), hay = norm(g.name + ' ' + g.group + ' ' + g.notes + (g.wc ? ' נגישות כיסא גלגלים' : '') + ' ' + tn), ph = normPhone(g.phone);
-    return words.every(w => /^\d+$/.test(w) ? tk === String(+w) || tk.split(' ').includes(w) || (w.length >= 3 && ph.includes(w)) : hay.includes(w));
-  };
+  const words = norm(raw).split(' ').filter(w => w && w !== 'שולחנ'), tight = words.join(''), T = [[], [], []];
+  for (const g of list) {
+    const k = keysOf(g); let t = 0;
+    for (const w of words) { t = Math.max(t, wordTier(w, k)); if (t > 2) break; }
+    if (t && tight.length > 3 && k.tight.includes(tight)) t = 0;
+    if (t < 3) T[t].push(g);
+  }
+  const out = T[0].length || T[1].length ? [...T[0], ...T[1]] : T[2];
+  out.fuzzy = !T[0].length && out.length > 0;
+  return out;
 }
 function chipsHTML(key, defs) {
   return defs.map(([v, l, n]) => `<button class="chip" data-act="filter" data-k="${key}" data-v="${v}" aria-pressed="${filters[key] === v}">${l} <em>${n}</em></button>`).join('');
@@ -808,12 +919,13 @@ const emptyDB = () => !Object.keys(S.guests).length;
 const emptyHTML = () => ready ? '<div class="empty"><b>אין עדיין מוזמנים</b>אפשר לטעון נתוני דמו או להעלות קובץ אקסל.<br><button class="btn p" data-act="tab" data-t="set">מעבר להגדרות</button></div>' : '<div class="empty"><b>מתחבר לענן…</b></div>';
 
 function renderIn() {
-  const all = sorted(), m = all.filter(match($('q-in').value)).filter(inGroup), f = filters.in, by = {all:m, wait:[], part:[], done:[], no:[]};
+  const all = sorted(), hits = search(all, $('q-in').value), m = hits.filter(inGroup), f = filters.in, by = {all:m, wait:[], part:[], done:[], no:[]};
   for (const g of m) by[statusOf(g)].push(g);
   put($('f-in'), chipsHTML('in', [['wait','טרם הגיעו',by.wait.length],['part','הגיעו חלקית',by.part.length],['done','הגיעו',by.done.length],['no','לא מגיעים',by.no.length],['all','כולם',m.length]]) + gChip());
   if (emptyDB()) return put($('list-in'), emptyHTML());
   let list = by[f], h = '';
   if (!list.length && m.length && $('q-in').value.trim()) { list = m; h = '<div class="sect">לא נמצא בסינון הנוכחי. נמצאו ברשימה המלאה:</div>'; }
+  if (hits.fuzzy && m.length) h += '<div class="sect">אין התאמה מדויקת. אולי התכוונת ל:</div>';
   if (!list.length) return put($('list-in'), `<div class="empty"><b>${$('q-in').value.trim() ? 'לא נמצא אורח מתאים' : 'אין אורחים בסינון הזה'}</b>${$('q-in').value.trim() ? '<button class="btn p" data-act="walkin">+ קלוט כאורח לא צפוי</button>' : ''}</div>`);
   h += list.slice(0, limits.in).map(g => {
     const st = statusOf(g), n = g.count, rem = n - g.arrived;
@@ -821,17 +933,17 @@ function renderIn() {
       : st === 'part' ? `<span class="st part">הגיעו ${g.arrived} מתוך ${n}</span>`
       : `<span class="st ${RSVP_CLS[g.rsvp]}">${g.released ? 'שוחרר' : RSVP[g.rsvp]}</span>`;
     const id = `data-id="${g.id}"`;
-    const btn = st === 'done' ? `<button class="btn sm" data-act="arrEdit" ${id}>תיקון הגעה</button>`
+    const btn = st === 'done' ? `<button class="btn sm" data-act="arrEdit" ${id}>תיקון הגעה</button>${undoArr(id)}`
       : st === 'no' ? `<button class="btn p" data-act="checkin" ${id}>הגיעו בהפתעה</button>`
-      : `<button class="btn ok" data-act="arrAll" ${id}>${n <= 1 ? '✓ הגיע' : st === 'part' ? `✓ הגיעו השאר (${rem})` : `✓ הגיעו כולם (${n})`}</button>${n > 1 ? `<button class="btn fit" data-act="checkin" ${id}>רק חלק</button>` : ''}`;
-    return `<article class="card g"><button class="who" data-act="editGuest" ${id}><div class="nm">${esc(g.name)}</div><div class="meta">${[comp(n, g.kids), gTag(g.group), g.phone && `<span class="ltr">${esc(fmtPhone(g.phone))}</span>`].filter(Boolean).join(' · ')}</div>${chip}${noteTags(g)}</button>${tableBadge(g)}<div class="act">${btn}${g.table ? `<button class="btn pin" data-act="locate" ${id} aria-label="הצג מיקום במפה" title="הצג מיקום במפה">${PIN}</button>` : ''}</div></article>`;
+      : `<button class="btn ok ${st === 'part' ? 'wide' : ''}" data-act="arrAll" ${id}>${n <= 1 ? '✓ הגיע' : st === 'part' ? `✓ הגיעו השאר (${rem})` : `✓ הגיעו כולם (${n})`}</button>${n > 1 ? `<button class="btn fit" data-act="checkin" ${id}>רק חלק</button>` : ''}${st === 'part' ? undoArr(id) : ''}`;
+    return `<article class="card g"><button class="who" data-act="editGuest" ${id}><div class="nm">${esc(g.name)}</div><div class="meta">${[comp(n, g.kids), gTag(g.group)].filter(Boolean).join(' · ')}</div>${chip}${noteTags(g)}${origTag(g)}</button>${tableBadge(g)}${phoneRow(g)}<div class="act">${btn}${g.table ? `<button class="btn pin" data-act="locate" ${id} aria-label="הצג מיקום במפה" title="הצג מיקום במפה">${PIN}</button>` : ''}</div></article>`;
   }).join('');
   if (list.length > limits.in) h += `<button class="btn full" data-act="more" data-k="in">הצג עוד (${list.length - limits.in})</button>`;
   put($('list-in'), h);
 }
 
 function renderPrep() {
-  const m = sorted().filter(match($('q-prep').value)).filter(inGroup), by = {all:m, yes:[], maybe:[], none:[], no:[], unt:[], chk:[]};
+  const m = search(sorted(), $('q-prep').value).filter(inGroup), by = {all:m, yes:[], maybe:[], none:[], no:[], unt:[], chk:[]};
   for (const g of m) { by[g.rsvp].push(g); if (g.chk) by.chk.push(g); if (!g.table && occOf(g) > 0) by.unt.push(g); }
   const c = k => by[k].reduce((s, g) => s + g.count, 0);
   put($('f-prep'), gChip() + chipsHTML('prep', [['all','הכל',m.length],...(by.chk.length || filters.prep === 'chk' ? [['chk','⚠ לבדיקה',by.chk.length]] : []),['yes','אישרו',by.yes.length],['none','טרם ענו',by.none.length],['maybe','אולי',by.maybe.length],['no','לא מגיעים',by.no.length],['unt','ללא שולחן',by.unt.length]]));
@@ -839,7 +951,7 @@ function renderPrep() {
   if (emptyDB()) return put($('list-prep'), emptyHTML());
   const list = by[filters.prep];
   let h = `<div class="sect">${list.length === 1 ? 'רשומה אחת' : list.length + ' רשומות'} · ${people(c(filters.prep))}</div>`;
-  h += list.slice(0, limits.prep).map(g => `<article class="card g"><button class="who" data-act="editGuest" data-id="${g.id}"><div class="nm">${esc(g.name)}</div><div class="meta">${[gTag(g.group), g.phone && `<span class="ltr">${esc(fmtPhone(g.phone))}</span>`, g.arrived && 'הגיעו ' + g.arrived].filter(Boolean).join(' · ') || 'לחץ לעריכה'}</div>${noteTags(g)}</button>${tableBadge(g, 'move')}
+  h += list.slice(0, limits.prep).map(g => `<article class="card g"><button class="who" data-act="editGuest" data-id="${g.id}"><div class="nm">${esc(g.name)}</div><div class="meta">${[gTag(g.group), g.arrived && 'הגיעו ' + g.arrived].filter(Boolean).join(' · ') || 'לחץ לעריכה'}</div>${noteTags(g)}${origTag(g)}</button>${tableBadge(g, 'move')}${phoneRow(g)}
     <div class="act"><button class="btn sm ${g.rsvp === 'yes' ? 'ok' : ''}" data-act="rsvp" data-id="${g.id}" aria-label="סטטוס: ${RSVP[g.rsvp]}. לחץ לשינוי">${RSVP[g.rsvp]} ▾</button><div class="duo">${[['a', 'סה"כ', g.count], ['k', 'מתוכם ילדים', g.kids]].map(([k, l, v]) => `<div><span>${l}${k === 'k' ? ` · ${g.count - g.kids} מבוגרים` : ''}</span><div class="step"><button data-act="cnt" data-id="${g.id}" data-k="${k}" data-d="1" aria-label="הוסף: ${esc(l)}" ${k === 'k' && g.kids >= g.count ? 'disabled' : ''}>+</button><span class="v num">${v}</span><button data-act="cnt" data-id="${g.id}" data-k="${k}" data-d="-1" aria-label="הפחת: ${esc(l)}" ${v && (k === 'k' || g.count > g.kids) ? '' : 'disabled'}>−</button></div></div>`).join('')}</div></div></article>`).join('');
   if (list.length > limits.prep) h += `<button class="btn full" data-act="more" data-k="prep">הצג עוד (${list.length - limits.prep})</button>`;
   put($('list-prep'), h);
@@ -851,14 +963,39 @@ function tag(x) {
   if (x.status === 'res') return x.t.closed ? 'שולחן רזרבה פתוח' : 'רזרבה נפתחה: ' + x.res;
   return x.status === 'free' ? (x.free === 1 ? 'מקום פנוי אחד' : x.free + ' פנויים') : 'מלא';
 }
+// חיוג ו-WhatsApp. מספר ישראלי מומר ל-972, מספר זר (עם +) נשאר כמו שהוא
+const waNum = v => { const d = normPhone(v), raw = String(v).trim(); return /^0[57]\d{8}$/.test(d) ? '972' + d.slice(1) : /^\+(?!972)/.test(raw) && d.length > 8 ? raw.replace(/\D/g, '') : ''; };
+const telNum = v => /^\+(?!972)/.test(String(v).trim()) ? '+' + String(v).replace(/\D/g, '') : normPhone(v);
+const TEL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>';
+const WAI = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.300-4A8.500 8.500 0 118 19.400z"/><path d="M9 8.200c-.6 3.200 3.400 7.200 6.600 6.600l.6-1.700-2-1-1 .9c-1-.4-1.900-1.300-2.300-2.300l.9-1-1-2z"/></svg>';
+const phoneRow = (g, sms) => normPhone(g.phone).length < 8 ? '' : `<div class="ph"><span class="ltr">${esc(fmtPhone(g.phone))}</span><a class="cb" href="tel:${telNum(g.phone)}" aria-label="חיוג אל ${esc(g.name)}" title="חיוג">${TEL}</a>${waNum(g.phone) ? `<a class="cb wa" href="https://wa.me/${waNum(g.phone)}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp אל ${esc(g.name)}" title="WhatsApp">${WAI}</a>` : ''}${sms ? `<a class="cb" href="sms:${telNum(g.phone)}" aria-label="SMS אל ${esc(g.name)}">SMS</a>` : ''}</div>`;
+const origTag = g => { const t = S.tables[g.originalTable]; return t && t.id !== g.table ? `<span class="orig">↩ ${esc(tLabel(t.name))} היה השולחן המקורי</span>` : ''; };
+const undoArr = id => `<button class="btn sm redo" data-act="arrCancel" ${id}>בטל הגעה</button>`;
 const personState = g => statusOf(g) === 'done' ? `<span class="y">✓ הגיעו ${g.arrived}</span>` : statusOf(g) === 'part' ? `<span class="h">${g.arrived} מתוך ${g.count}</span>` : statusOf(g) === 'no' ? '<span class="w">לא מגיע</span>' : `<span class="w">ממתין · ${g.count}</span>`;
+const rmBtn = g => `<button class="rm" data-act="unseat" data-id="${g.id}" aria-label="הסר את ${esc(g.name)} מהשולחן" title="הסר מהשולחן">✕</button>`;
+// ספירת ראשים: טיוטה מקומית עד לחיצה על V, כדי שלא כל + יישלח לכולם
+const pcDraft = {};
+const hm = ts => new Date(ts).toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'});
+const pcBox = x => {
+  const t = x.t, has = t.pc !== null, d = pcDraft[t.id], v = d ?? t.pc ?? x.arr, id = `data-id="${t.id}"`, l = esc(tLabel(t.name));
+  return `<div class="pc"><span>ספירה פיזית בפועל<small>${has ? `נספרו ${t.pc} · ${hm(t.pcAt)}` : 'עוד לא נספר'}</small></span><button class="rb" data-act="pcStep" ${id} data-d="1" aria-label="הוסף לספירה ב${l}">+</button><span class="v num ${has || d !== undefined ? '' : 'un'}" style="flex:none">${v}</span><button class="rb" data-act="pcStep" ${id} data-d="-1" aria-label="הפחת מהספירה ב${l}" ${v ? '' : 'disabled'}>−</button>${has && (d === undefined || d === t.pc) && t.pcArr === x.arr ? '<span class="done" style="flex:none;min-width:0">✓ נספר</span>' : `<button class="okb" data-act="pcSave" ${id}>${has ? '✓ עדכן' : '✓ נספר'}</button>`}</div>`;
+};
+const pcAlert = x => {
+  const t = x.t, m = [];
+  if (x.gap) m.push(`⚠ פער: נספרו ${t.pc}, באפליקציה נקלטו ${x.arr} (${x.gap > 0 ? '+' : '−'}${Math.abs(x.gap)})`);
+  if (x.pcOver) m.push(t.closed ? `⚠ נספרו ${t.pc} בשולחן רזרבה` : `⚠ חריגה: ${x.pcOver} מעל ${t.seats} הכיסאות הרגילים`);
+  else if (x.res && !t.closed) m.push(`⚠ שיבוץ חורג ב-${x.res} לרזרבה`);
+  return m.length ? `<div class="gap">${m.join('<br>')}${x.gap && t.pcArr !== x.arr ? '<small>הקליטה השתנתה מאז הספירה. כדאי לספור שוב.</small>' : ''}</div>` : '';
+};
 const seatLine = x => `<b>${x.occ}</b> משובצים מתוך <b>${x.t.seats}</b> כיסאות${x.t.closed ? '' : ' רגילים'}${x.t.reserve ? ` + ${x.t.reserve} רזרבה` : ''} · הגיעו <b>${x.arr}</b>${x.arrK ? ` (${x.arrK} ילדים)` : ''}`;
 function renderTables() {
   const n = {all:C.order.length, free:0, full:0, res:0, closed:0};
   for (const x of C.order) n[x.status]++;
-  put($('f-tables'), chipsHTML('tables', [['all','הכל',n.all],['free','<i class="dot s-free"></i>יש מקום',n.free],['full','<i class="dot s-full"></i>מלא',n.full],['res','<i class="dot s-res"></i>רזרבה פתוחה',n.res],['closed','<i class="dot s-closed"></i>רזרבה סגור',n.closed]]));
-  const list = C.order.filter(x => filters.tables === 'all' || x.status === filters.tables);
-  put($('tablesList'), list.map(x => `<article class="t s-${x.status}"><button data-act="table" data-id="${x.t.id}"><h3>${esc(tLabel(x.t.name))}</h3><span class="tag">${tag(x)}</span></button><div class="b"><div class="n">${seatLine(x)}</div>${x.list.length ? `<ul class="ppl">${x.list.sort((a, b) => cmp(a.name, b.name)).map(g => `<li><span>${esc(g.name)}</span>${personState(g)}</li>`).join('')}</ul>` : ''}</div></article>`).join('') || `<div class="empty"><b>${n.all ? 'אין שולחנות בסינון הזה' : 'אין עדיין שולחנות'}</b>${n.all ? '' : '<button class="btn p" data-act="loadHall">טען את מפת האולם (28 שולחנות)</button>'}</div>`);
+  const T = C.tot, pass = {gap:x => x.gap || x.pcOver, unc:x => x.t.pc === null && (x.occ || !x.t.closed)};
+  if (!T.pcT && pass[filters.tables]) filters.tables = 'all';
+  put($('f-tables'), chipsHTML('tables', [['all','הכל',n.all],['free','<i class="dot s-free"></i>יש מקום',n.free],['full','<i class="dot s-full"></i>מלא',n.full],['res','<i class="dot s-res"></i>רזרבה פתוחה',n.res],['closed','<i class="dot s-closed"></i>רזרבה סגור',n.closed], ...(T.pcT ? [['gap','⚠ פער בספירה',C.order.filter(pass.gap).length],['unc','טרם נספרו',C.order.filter(pass.unc).length]] : [])]));
+  const list = C.order.filter(x => filters.tables === 'all' || (pass[filters.tables] ? pass[filters.tables](x) : x.status === filters.tables));
+  put($('tablesList'), list.map(x => `<article class="t s-${x.status}"><div class="hd"><button data-act="table" data-id="${x.t.id}"><h3>${esc(tLabel(x.t.name))}</h3><span class="tag">${tag(x)}</span></button>${x.list.length ? `<button class="clr" data-act="clearT" data-id="${x.t.id}" aria-label="פינוי ${esc(tLabel(x.t.name))}">פינוי שולחן</button>` : ''}</div><div class="b"><div class="n">${seatLine(x)}</div>${pcAlert(x)}${pcBox(x)}${x.list.length ? `<ul class="ppl">${x.list.sort((a, b) => cmp(a.name, b.name)).map(g => `<li><span>${esc(g.name)}</span>${personState(g)}${rmBtn(g)}</li>`).join('')}</ul>` : ''}</div></article>`).join('') || `<div class="empty"><b>${n.all ? 'אין שולחנות בסינון הזה' : 'אין עדיין שולחנות'}</b>${n.all ? '' : '<button class="btn p" data-act="loadHall">טען את מפת האולם (28 שולחנות)</button>'}</div>`);
 }
 
 function renderSettings() {
@@ -868,6 +1005,11 @@ function renderSettings() {
   <div class="box"><h2>בדיקה והתחלה</h2>
     <button class="btn p full" data-act="demo">טען נתוני דמו לבדיקה</button>
     <button class="btn redo full" data-act="wipe">מחק הכל והתחל נקי</button></div>
+  <div class="box"><h2>אחרי תרגול קליטה</h2><p class="hint">${C.tot.arrived ? `כרגע מסומנים ${people(C.tot.arrived)} שהגיעו.` : 'אין כרגע סימוני הגעה.'}</p><button class="btn p full" style="height:auto;line-height:1.35" data-act="resetArr">אפס את כל סימוני ההגעה באולם ל-0<br><small style="font-weight:500">שמור על המפה והשיבוצים</small></button></div>
+  <div class="box"><h2>גיבוי ונקודות שחזור</h2><p class="hint">${(() => { const l = Object.values(snaps).filter(m => m?.at).sort((a, b) => b.at - a.at)[0]; return l ? `גיבוי אחרון: ${new Date(l.at).toLocaleString('he-IL', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'})}` : 'עוד לא נשמר גיבוי.'; })()}</p>
+    <button class="btn p full" style="height:auto" data-act="snapSave">שמור נקודת שחזור בענן + הורד קובץ גיבוי (.json)</button>
+    <button class="btn full" data-act="snapList">שחזור מנקודה שמורה או מקובץ</button></div>
+  <div class="box"><h2>דף חירום</h2><p class="hint">רשימת השולחנות ואינדקס אורחים בדף A4, למקרה שאין אינטרנט או סוללה.</p><button class="btn p full" data-act="printSheet">הפק דף חירום להדפסה / PDF</button></div>
   <div class="box"><h2>מפת האולם</h2><p class="hint">28 שולחנות, 356 מקומות, לפי תרשים האולם. שולחנות קיימים עם אותו מספר יוזזו למקומם בלי לשנות כיסאות או אורחים.</p><button class="btn full" data-act="loadHall">טען את תבנית האולם</button></div>
   <div class="box"><h2>ייבוא וייצוא</h2><p class="hint">${ng ? `במערכת ${ng} רשומות ו-${C.order.length} שולחנות.` : 'אין עדיין נתונים במערכת.'}</p>
     <button class="btn p full" data-act="import">העלאת קובץ WiWi / Excel / CSV</button>
@@ -1022,13 +1164,13 @@ function drawRecs() {
   const need = occOf(g), cur = seat.obj ? '' : S.guests[seat.gid].table, own = cur ? occOf(S.guests[seat.gid]) : 0, gk = norm(g.group);
   const rows = C.order.map(x => {
     const occ = x.occ - (x.t.id === cur ? own : 0), t = x.t;
-    return {x, t, cur:t.id === cur, free:t.closed ? 0 : Math.max(0, t.seats - occ), room:Math.max(0, t.seats + t.reserve - occ),
+    return {x, t, warn:x.gap > 0 ? `⚠ נספרו שם ${t.pc}, יותר מהרשום` : '', cur:t.id === cur, free:t.closed ? 0 : Math.max(0, t.seats - occ), room:Math.max(0, t.seats + t.reserve - occ),
       same:gk ? x.list.filter(o => norm(o.group) === gk && o.id !== seat.gid).reduce((s, o) => s + occOf(o), 0) : 0};
   });
   // נקודת הייחוס: השולחן שלו, ואם אין אז השולחן שבו יושבים הכי הרבה מהקבוצה שלו
   const anchor = (seat.tid && S.tables[seat.tid] && seat.tid) || cur || rows.filter(r => r.same).sort((a, b) => b.same - a.same)[0]?.t.id || '', aName = anchor && esc(tLabel(S.tables[anchor].name));
   for (const r of rows) r.d = anchor ? dist(anchor, r.t.id) : null;
-  const near = (a, b) => (a.d ?? 0) - (b.d ?? 0) || a.free - b.free;
+  const near = (a, b) => !!a.warn - !!b.warn || (a.d ?? 0) - (b.d ?? 0) || a.free - b.free;
   const others = rows.filter(r => !r.cur || seat.arrive), blocked = seat.full;
   const fit = others.filter(r => !r.t.closed && r.free >= need && (need || r.free) && !(r.cur && blocked));
   const same = fit.filter(r => r.same || r.cur).sort((a, b) => b.cur - a.cur || near(a, b)), rest1 = fit.filter(r => !same.includes(r)).sort(near);
@@ -1038,8 +1180,9 @@ function drawRecs() {
   const plan = wantPlan ? planSplit(part, need, blocked ? ownRow : null) : null;
   seat.plan = plan?.map(([r, n]) => [r.t.id, n]);
   const tot = rows.reduce((s, r) => s + r.free, 0), top = fit.length ? (same[0] || rest1[0]) : null, lim = seat.all ? 99 : 5;
-  const row = (r, n, sub, cls, act = 'seatAt') => `<button class="rec ${cls}${r === top ? ' best' : ''}" data-act="${act}" data-id="${r.t.id}"><span class="i"><b>${esc(tLabel(r.t.name))}</b><small>${[r.cur && 'השולחן המקורי', r.same && r.same + ' מאותה קבוצה', sub].filter(Boolean).join(' · ')}</small></span><span class="f">${n}<small>${cls === 's-free' ? 'פנויים' : 'רזרבה'}</small></span></button>`;
+  const row = (r, n, sub, cls, act = 'seatAt') => `<button class="rec ${cls}${r === top ? ' best' : ''}" data-act="${act}" data-id="${r.t.id}"><span class="i"><b>${esc(tLabel(r.t.name))}</b><small>${[r.cur && 'השולחן המקורי', r.same && r.same + ' מאותה קבוצה', sub, r.warn].filter(Boolean).join(' · ')}</small></span><span class="f">${n}<small>${cls === 's-free' ? 'פנויים' : 'רזרבה'}</small></span></button>`;
   let h = `<p class="hint" style="font-size:15px">${blocked && cur ? `<b style="color:var(--ink)">${aName} מלא.</b> הנה הפתרונות המהירים. ` : ''}${need === 1 ? 'נדרש כיסא אחד' : `נדרשים ${need} כיסאות`}${cur && !seat.arrive ? ' · כרגע ב' + esc(tLabel(S.tables[cur].name)) : ''}${C.tot.unassigned && seat.obj ? ` · שים לב: ${people(C.tot.unassigned)} ברשימה עוד ללא שולחן` : ''}</p>`;
+  if (fit.length || plan) h += '<div class="sect" style="color:var(--green-ink);font-size:15px;margin-top:4px">✓ מקומות פנויים בוודאות</div>';
   if (seat.tid && S.tables[seat.tid]) h += `<button class="btn p full" data-act="seatAt" data-id="${seat.tid}">הושב ב${esc(tLabel(S.tables[seat.tid].name))}</button>`;
   if (!C.order.length) h += '<div class="empty"><b>אין עדיין שולחנות</b>אפשר לטעון את מפת האולם בלשונית "מפה".</div>';
   const planHTML = plan ? `<div class="sect">פיצול בלחיצה אחת${anchor ? ', הכי קרוב שאפשר' : ''}</div><button class="rec s-free${fit.length ? '' : ' best'}" data-act="planGo"><span class="i"><b>${plan.map(([r, n]) => `${n} ב${esc(tLabel(r.t.name))}`).join(' + ')}</b><small>${plan.some(([r]) => r.cur) ? 'חלק נשאר בשולחן המקורי' : 'מקומות רגילים בלבד'}</small></span><span class="f">${need}<small>יחד</small></span></button>` : '';
@@ -1049,12 +1192,29 @@ function drawRecs() {
   if (!fit.length && C.order.length) h += `<div class="sect">אין שולחן אחד עם ${need} מקומות רגילים פנויים${tot ? ` (סה"כ פנויים באולם: ${tot})` : ''}</div>`;
   if (!(blocked && ownRow?.free > 0)) h += planHTML;
   if (few.length && !fit.length) h += '<div class="sect">פיצול ידני: חלק כאן והשאר בשולחן הבא</div>' + few.slice(0, lim).map(r => row(r, r.free, `הושב כאן ${r.free}, ועוד ${need - r.free} בהמשך`, 's-free', 'split')).join('');
+  h += lateHTML(rows, near);
   if (res.length) h += `<div class="sect">פתיחת רזרבה${tot ? ' (רק באישור, יש עוד מקום רגיל)' : ''}</div>` + res.slice(0, lim).map(r => row(r, r.t.closed ? r.room : need - r.free, r.t.closed ? (r.x.open ? 'שולחן רזרבה פתוח' : 'שולחן רזרבה סגור') : 'כיסאות רזרבה שייפתחו', r.t.closed && !r.x.open ? 's-closed' : 's-res')).join('');
-  if (!seat.all && [same, rest1, res, fit.length ? [] : few].some(l => l.length > lim)) h += '<button class="btn full" data-act="moreRecs">הצג את כל השולחנות</button>';
+  if (!seat.all && [same, rest1, res, fit.length ? [] : few, rows.filter(r => lateOf(r).length)].some(l => l.length > lim)) h += '<button class="btn full" data-act="moreRecs">הצג את כל השולחנות</button>';
   if (blocked && cur && need <= own) h += `<button class="btn redo full" data-act="seatAt" data-id="${cur}">הושב ב${esc(tLabel(S.tables[cur].name))} בכל זאת (צפוף)</button>`;
   if (seat.obj || seat.arrive) h += `<button class="btn full" data-act="seatAt" data-id="">קלוט בלי שולחן כרגע</button>`;
   else if (cur) h += '<button class="btn redo full" data-act="seatAt" data-id="">הסר מהשולחן</button>';
   put(box, h);
+}
+// שולחנות שבהם שמורים כיסאות למי שעוד לא הגיע. שום דבר כאן לא משתחרר בלי לחיצה על אורח מסוים
+const lateOf = r => r.x.list.filter(g => pendOf(g) > 0 && g.id !== seat.gid);
+function lateHTML(rows, near) {
+  const l = rows.map(r => ({...r, late:lateOf(r)})).filter(r => r.late.length).sort((a, b) => b.cur - a.cur || (b.t.id === seat.late) - (a.t.id === seat.late) || near(a, b));
+  if (!l.length) return '';
+  return `<div class="late"><h3>⚠ שולחנות עם מוזמנים שטרם הגיעו (דורש וידוא)</h3><p class="hint">הכיסאות האלה שמורים. התקשרו קודם, ושחררו רק את מי שאמר שלא יגיע.</p>${l.slice(0, seat.all ? 99 : 4).map(r => {
+    const open = seat.late === r.t.id, n = r.late.reduce((s, g) => s + pendOf(g), 0);
+    return `<button class="lt" data-act="lateT" data-id="${r.t.id}" aria-expanded="${open}"><span><b>${esc(tLabel(r.t.name))}</b><small>${r.cur ? 'השולחן שלו · ' : ''}${r.free ? r.free + ' פנויים · ' : ''}${people(n)} טרם הגיעו</small></span>${open ? '▴' : 'מי המאחר? ▾'}</button>` + (open ? r.late.sort((a, b) => cmp(a.name, b.name)).map(g => `<div class="lg"><b>${esc(g.name)}</b> · ${g.arrived ? `הגיעו ${g.arrived}, חסרים ${pendOf(g)}` : `${people(pendOf(g))} טרם הגיעו`} · ${RSVP[g.rsvp]}${phoneRow(g, true) || '<div class="hint" style="margin:4px 0 0">אין מספר טלפון ברשימה</div>'}<button class="btn redo full" data-act="lateRel" data-id="${g.id}" data-n="${pendOf(g)}">וידאתי ${pendOf(g) === 1 ? 'שלא מגיע - שחרר כיסא' : `שלא מגיעים - שחרר ${pendOf(g)} כיסאות`}</button></div>`).join('') : '');
+  }).join('')}</div>`;
+}
+async function lateRel(d) {
+  const g = S.guests[d.id]; if (!g || !reqOnline()) return;
+  // בינתיים אולי הגיעו או עודכנו ממכשיר אחר
+  if (pendOf(g) !== +d.n) { drawRecs(); return toast(`${g.name}: הנתונים השתנו הרגע, בדוק שוב`, {err:true}); }
+  write(gch(g.id, {released:true}), `${g.name}: שוחררו ${chairs(pendOf(g))}`);
 }
 async function seatAt(tid) {
   const c = seat, g = c && seatGuest(); if (!g) return;
@@ -1094,7 +1254,7 @@ async function splitAt(tid) {
 }
 const newGuest = g => {
   const o = {name:g.name || 'אורח לא צפוי', phone:g.phone || '', group:g.group || '', count:int(g.count), kids:Math.min(int(g.kids), int(g.count)), table:g.table || '', rsvp:g.rsvp || 'none', notes:g.notes || '', arrived:int(g.arrived), arrK:Math.min(int(g.arrK), int(g.arrived)), released:!!g.released, walkin:!!g.walkin, surprise:!!g.surprise, at:g.at || (g.arrived ? Date.now() : 0)};
-  for (const k of ['wc', 'chk', 'split', 'of', 'ww', 'wn']) if (g[k] && (typeof g[k] !== 'object' || Object.keys(g[k]).length)) o[k] = g[k];
+  for (const k of ['originalTable', 'wc', 'chk', 'split', 'of', 'ww', 'wn']) if (g[k] && (typeof g[k] !== 'object' || Object.keys(g[k]).length)) o[k] = g[k];
   return o;
 };
 
@@ -1110,8 +1270,8 @@ function walkinSheet() {
 }
 const drawWGroups = () => put($('wg'), groups().map(g => `<button class="chip" data-act="wgroup" data-v="${esc(g)}" aria-pressed="${seat.obj.group === g}">${esc(g)}</button>`).join('') + `<input class="inp" id="wgx" list="groups" placeholder="קבוצה אחרת" aria-label="קבוצה אחרת" style="min-height:40px">`);
 function drawWList() {
-  const q = $('wq')?.value || '', f = match(q);
-  const l = sorted().filter(g => f(g) && !g.arrived && (statusOf(g) === 'no' || !g.table));
+  const q = $('wq')?.value || '';
+  const l = search(sorted(), q).filter(g => !g.arrived && (statusOf(g) === 'no' || !g.table));
   put($('wlist'), l.slice(0, 80).map(g => `<button class="rec s-closed" data-act="checkin" data-id="${g.id}"><span class="i"><b>${esc(g.name)}</b><small>${[g.group && esc(g.group), g.released ? 'שוחרר' : RSVP[g.rsvp], !g.table && 'ללא שולחן'].filter(Boolean).join(' · ')}</small></span><span class="f">${g.count}<small>הוזמנו</small></span></button>`).join('') || '<div class="empty">לא נמצאו רשומות שסומנו "לא מגיע" או ללא שולחן.</div>');
 }
 
@@ -1128,10 +1288,11 @@ function guestForm(gid) {
     <label class="fld"><span>שולחן</span><select name="table"><option value="">ללא שולחן</option>${opts}</select></label>
     <label class="fld"><span>צד / קבוצה</span><input name="group" list="groups" maxlength="60" value="${esc(g.group)}" autocomplete="off"></label>
     <label class="fld"><span>טלפון</span><input name="phone" type="tel" dir="ltr" maxlength="20" value="${esc(g.phone)}" autocomplete="off"></label>
+    ${gid ? phoneRow(g) : ''}${S.tables[g.originalTable] && g.originalTable !== g.table ? `<button type="button" class="btn full" data-act="toOrig" data-id="${gid}">↩ החזר ל${esc(tLabel(S.tables[g.originalTable].name))}, השולחן המקורי</button>` : ''}
     <label class="fld"><span>הערות</span><textarea name="notes" rows="3" maxlength="1000">${esc(g.notes)}</textarea></label>
     <label class="chk"><input type="checkbox" name="wc" ${g.wc ? 'checked' : ''}> ♿ צריך מקום לכיסא גלגלים</label>
     <button class="btn p full">שמור</button>
-    ${gid ? `<div class="row">${normPhone(g.phone).length >= 9 ? `<a class="btn full" style="text-decoration:none;color:inherit" href="tel:${normPhone(g.phone)}">התקשר</a>` : ''}<button type="button" class="btn full" data-act="arrEdit" data-id="${gid}">תיקון הגעה</button><button type="button" class="btn redo full" data-act="delGuest" data-id="${gid}">מחק</button></div>` : ''}</form>`);
+    ${gid ? `<div class="row"><button type="button" class="btn full" data-act="arrEdit" data-id="${gid}">תיקון הגעה</button><button type="button" class="btn redo full" data-act="delGuest" data-id="${gid}">מחק</button></div>` : ''}</form>`);
 }
 function tableForm(tid) {
   const t = S.tables[tid] || {name:'', seats:int(S.config.defSeats) || 12, reserve:0, closed:false, shape:'round'};
@@ -1147,10 +1308,10 @@ function tableForm(tid) {
 function tableSheet(tid) {
   const draw = () => {
     const x = C.T[tid]; if (!x) return closeSheet();
-    put($('sb'), `<p class="s-${x.status}"><span class="tag">${tag(x)}</span></p><p>${seatLine(x)}</p><button class="btn p full" data-act="assign" data-id="${tid}">+ שבץ אורח לשולחן הזה</button>
-    ${x.list.sort((a, b) => cmp(a.name, b.name)).map(g => `<div class="card"><div class="ppl" style="margin:0"><li style="border:0;font-size:17px"><span><b>${esc(g.name)}</b>${g.group ? ' · ' + esc(g.group) : ''}</span>${personState(g)}</li></div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="move" data-id="${g.id}">העבר שולחן</button>${statusOf(g) === 'done' ? `<button class="btn sm" data-act="arrEdit" data-id="${g.id}">תיקון הגעה</button>` : `<button class="btn sm ok" data-act="checkin" data-id="${g.id}">סמן הגעה</button>`}</div></div>`).join('') || '<div class="empty">אף אחד עוד לא משובץ כאן.</div>'}
+    put($('sb'), `<p class="s-${x.status}"><span class="tag">${tag(x)}</span></p><p style="margin-bottom:0">${seatLine(x)}</p>${pcAlert(x)}<div style="margin-bottom:12px">${pcBox(x)}</div>${x.t.pc !== null ? `<button class="btn sm" style="margin:0 0 10px" data-act="pcClear" data-id="${tid}">מחק את הספירה הפיזית</button>` : ''}<button class="btn p full" data-act="assign" data-id="${tid}">+ שבץ אורח לשולחן הזה</button>
+    ${x.list.sort((a, b) => cmp(a.name, b.name)).map(g => `<div class="card"><div class="ppl" style="margin:0"><li style="border:0;font-size:17px"><span><b>${esc(g.name)}</b>${g.group ? ' · ' + esc(g.group) : ''}</span>${personState(g)}${rmBtn(g)}</li></div>${phoneRow(g)}<div class="row" style="margin-top:6px"><button class="btn sm" data-act="move" data-id="${g.id}">העבר שולחן</button>${statusOf(g) === 'done' ? `<button class="btn sm" data-act="arrEdit" data-id="${g.id}">תיקון הגעה</button>` : `<button class="btn sm ok" data-act="checkin" data-id="${g.id}">סמן הגעה</button>`}</div></div>`).join('') || '<div class="empty">אף אחד עוד לא משובץ כאן.</div>'}
     ${x.t.closed ? (x.open ? (x.occ ? '' : `<button class="btn full" data-act="closeTable" data-id="${tid}">סגור את שולחן הרזרבה</button>`) : `<button class="btn or full" data-act="openTable" data-id="${tid}">פתח את שולחן הרזרבה</button>`) : ''}
-    <button class="btn full" data-act="editTable" data-id="${tid}">עריכת פרטי השולחן</button>`);
+    ${x.list.length ? `<button class="btn redo full" data-act="clearT" data-id="${tid}">פינוי שולחן</button>` : ''}<button class="btn full" data-act="editTable" data-id="${tid}">עריכת פרטי השולחן</button>`);
   };
   openSheet(tLabel(S.tables[tid].name), '', draw); draw();
 }
@@ -1238,7 +1399,7 @@ function renderMap() {
   const np = C.order.filter(x => x.t.x === null || x.t.y === null).length;
   $('mapInfo').textContent = !C.order.length ? 'אין עדיין שולחנות' : mapEdit ? (np ? `${np} שולחנות עוד לא מוקמו. גררו למקום.` : 'גררו שולחן או אלמנט למקומו') : np ? `${np} שולחנות במיקום זמני` : 'לחצו על שולחן לפרטים';
   put($('mapObjs'), (C.order.length ? '' : `<div class="empty" style="position:absolute;top:30%;left:0;right:0;direction:rtl;z-index:4"><b>האולם מוכן לסידור</b>28 שולחנות, 356 מקומות<br><button class="btn p" data-act="loadHall">טען את מפת האולם</button></div>`) + S.map.els.map(e => `<div class="me ${e.type}${e.hid ? ' hid' : ''}${sel === 'e:' + e.id ? ' sel' : ''}" data-act="mapE" data-id="${esc(e.id)}" style="left:${e.x}%;top:${e.y}%;--ew:${e.w};--eh:${e.h};--rot:${e.rot}deg"><span>${ELS[e.type].i ? `<svg class="i" viewBox="0 0 24 24">${ELS[e.type].i}</svg>` : ''}${ELS[e.type].l}</span></div>`).join('') +
-    C.order.map(x => { const t = x.t, [l, p, placed] = posOf(t.id); return `<button class="mt s-${x.status} ${t.shape}${t.rot ? ' rot' : ''}${placed ? '' : ' np'}${sel === 't:' + t.id ? ' sel' : ''}${loc?.tid === t.id ? ' flash' : ''}" data-act="mapT" data-id="${t.id}" style="left:${l}%;top:${p}%" aria-label="${esc(tLabel(t.name))}, ${x.occ} מתוך ${t.seats}, ${tag(x)}"><b class="${t.name.length > 3 ? 'long' : ''}">${esc(t.name)}</b><small>${x.occ}/${t.seats}</small></button>`; }).join(''));
+    C.order.map(x => { const t = x.t, [l, p, placed] = posOf(t.id); return `<button class="mt s-${x.status} ${t.shape}${t.rot ? ' rot' : ''}${placed ? '' : ' np'}${sel === 't:' + t.id ? ' sel' : ''}${loc?.tid === t.id ? ' flash' : ''}" data-act="mapT" data-id="${t.id}" style="left:${l}%;top:${p}%" aria-label="${esc(tLabel(t.name))}, ${x.occ} מתוך ${t.seats}, ${tag(x)}"><b class="${t.name.length > 3 ? 'long' : ''}">${esc(t.name)}</b><small>${x.occ}/${t.seats}</small>${t.pc === null ? '' : `<i class="cm${x.gap || x.pcOver ? ' bad' : ''}">${x.gap || x.pcOver ? '!' : '✓'}</i>`}</button>`; }).join(''));
   $('locBar').hidden = !loc;
   if (loc) put($('locBar'), `<span>${esc(loc.name)} · ${esc(tLabel(S.tables[loc.tid]?.name || ''))}${posOf(loc.tid)?.[2] ? '' : ' (מיקום זמני, עוד לא סודר במפה)'}</span><button class="btn sm" data-act="locBack">חזרה לקליטה</button>`);
   $('mapEdit').hidden = !mapEdit;
@@ -1326,8 +1487,8 @@ function assignSheet(tid) {
 }
 function drawAssign() {
   if (!S.tables[asg]) return closeSheet();
-  const q = $('aq').value.trim(), f = match(q), rank = g => !g.table && g.rsvp !== 'no' ? 0 : statusOf(g) === 'no' ? 1 : 2;
-  const l = sorted().filter(g => f(g) && (g.table !== asg || statusOf(g) === 'no') && (q || rank(g) < 2)).sort((a, b) => rank(a) - rank(b));
+  const q = $('aq').value.trim(), rank = g => !g.table && g.rsvp !== 'no' ? 0 : statusOf(g) === 'no' ? 1 : 2;
+  const l = search(sorted(), q).filter(g => (g.table !== asg || statusOf(g) === 'no') && (q || rank(g) < 2)).sort((a, b) => rank(a) - rank(b));
   put($('alist'), `<div class="sect">${q ? 'תוצאות' : 'ללא שולחן או סומנו שלא מגיעים. חיפוש מציג את כולם.'}</div>` + (l.slice(0, 60).map(g => `<button class="rec s-closed" data-act="assignG" data-id="${g.id}"><span class="i"><b>${esc(g.name)}</b><small>${[g.group && esc(g.group), g.table ? 'כרגע ב' + esc(tLabel(S.tables[g.table].name)) : 'ללא שולחן', RSVP[g.rsvp], g.arrived && 'הגיעו ' + g.arrived].filter(Boolean).join(' · ')}</small></span><span class="f">${occOf(g) || g.count}<small>אנשים</small></span></button>`).join('') || '<div class="empty">לא נמצאו אורחים.</div>'));
 }
 async function assignGuest(gid) {
@@ -1459,6 +1620,7 @@ function planImport() {
     const gs = {}; for (const r of rows) { gs[uid('g') + seq++] = mk(r); added++; }
     ch = {guests:gs, 'config/demo':null, 'config/defSeats':W.seats};
     const keep = {}; if (W.keep) for (const [id, t] of Object.entries(R.tables || {})) if (S.tables[id]) keep[id] = {...t, opened:false};
+    for (const t of Object.values(keep)) for (const k of ['pc', 'pcAt', 'pcArr']) delete t[k];
     ch.tables = {...keep, ...tables};
     if (tpl) { ch['map/els'] = HALL_ELS; ch['map/bg'] = 'hall'; }
   } else {
@@ -1802,13 +1964,14 @@ async function buildExport() {
     ['כיסאות רגילים באולם', T.regular], ['כיסאות רגילים פנויים', T.free], ['כיסאות רזרבה שנפתחו בשולחנות רגילים', chairsOnly], ['שולחנות רזרבה שנפתחו', T.resTables], ['מקומות תפוסים בשולחנות רזרבה', T.resChairs - chairsOnly], ['סה"כ מנות רזרבה שנפתחו', T.resChairs], [],
     ['אורחים לא צפויים שנקלטו', gs.filter(g => g.walkin || g.surprise).reduce((s, g) => s + g.arrived, 0)],
     ['עדיין בדרך (כיסאות שמורים)', gs.filter(g => statusOf(g) === 'part').reduce((s, g) => s + g.count - g.arrived, 0)],
-    ['טרם הגיעו', gs.filter(g => statusOf(g) === 'wait').reduce((s, g) => s + g.count, 0)], ['נקלטו ללא שולחן', gs.filter(g => !g.table).reduce((s, g) => s + g.arrived, 0)]], [40, 26]);
+    ['טרם הגיעו', gs.filter(g => statusOf(g) === 'wait').reduce((s, g) => s + g.count, 0)], ['נקלטו ללא שולחן', gs.filter(g => !g.table).reduce((s, g) => s + g.arrived, 0)], [],
+    ['סה"כ נספרו פיזית באולם', T.pcT ? T.pc : 'לא בוצעה ספירה'], ['שולחנות שנספרו', `${T.pcT} מתוך ${C.order.length}`], ['נקלטו באפליקציה בשולחנות שנספרו', T.pcArr], ['פער: ספירה פיזית פחות קליטה', T.pc - T.pcArr], ['שולחנות עם פער', C.order.filter(x => x.gap).length]], [40, 26]);
   const SN = {wait:'טרם הגיעו', part:'הגיעו חלקית', done:'הגיעו', no:'לא הגיעו'};
-  add('מוזמנים', [['שם מוזמן','טלפון','צד/קבוצה','כמות שאישרו / הוזמנו','ילדים (מתוך הכמות)','מספר שולחן','סטטוס אישור הגעה','הגיעו בפועל','הגיעו מבוגרים','הגיעו ילדים','מצב הגעה','שעת קליטה','לא צפוי','הערות','נגישות','לבדיקה'],
-    ...sorted().map(g => [g.name, fmtPhone(g.phone), g.group, g.count, g.kids, S.tables[g.table]?.name || '', RSVP[g.rsvp], g.arrived, g.arrived - g.arrK, g.arrK, SN[statusOf(g)], g.arrived && g.at ? new Date(g.at).toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'}) : '', g.walkin || g.surprise ? 'כן' : '', g.notes, g.wc ? 'כיסא גלגלים' + (g.wc > 1 ? ': ' + g.wc : '') : '', g.chk ? 'אושר עם 0' : ''])], [26,14,18,12,18,14,18,12,14,12,14,11,9,40,16,14]);
+  add('מוזמנים', [['שם מוזמן','טלפון','צד/קבוצה','כמות שאישרו / הוזמנו','ילדים (מתוך הכמות)','מספר שולחן','סטטוס אישור הגעה','הגיעו בפועל','הגיעו מבוגרים','הגיעו ילדים','מצב הגעה','שעת קליטה','לא צפוי','הערות','נגישות','לבדיקה','שולחן מקורי'],
+    ...sorted().map(g => [g.name, fmtPhone(g.phone), g.group, g.count, g.kids, S.tables[g.table]?.name || '', RSVP[g.rsvp], g.arrived, g.arrived - g.arrK, g.arrK, SN[statusOf(g)], g.arrived && g.at ? new Date(g.at).toLocaleTimeString('he-IL', {hour:'2-digit', minute:'2-digit'}) : '', g.walkin || g.surprise ? 'כן' : '', g.notes, g.wc ? 'כיסא גלגלים' + (g.wc > 1 ? ': ' + g.wc : '') : '', g.chk ? 'אושר עם 0' : '', S.tables[g.originalTable]?.name || ''])], [26,14,18,12,18,14,18,12,14,12,14,11,9,40,16,14,12]);
   const ST = {free:'יש מקום רגיל', full:'מלא ברגיל', res:'נפתחה רזרבה', closed:'רזרבה סגור'};
-  add('שולחנות', [['שולחן','סוג','כיסאות רגילים','כיסאות רזרבה','משובצים','הגיעו בפועל','מתוכם ילדים','רגילים פנויים','רזרבה שנפתחה','מצב','יושבים'],
-    ...C.order.map(x => [x.t.name, x.t.closed ? 'שולחן רזרבה' : 'רגיל', x.t.seats, x.t.reserve, x.occ, x.arr, x.arrK, x.free, x.res, ST[x.status], x.list.filter(g => occOf(g)).map(g => `${g.name} (${occOf(g)})`).join(', ')])], [16,14,14,14,10,12,12,13,14,16,60]);
+  add('שולחנות', [['שולחן','סוג','כיסאות רגילים','כיסאות רזרבה','משובצים','הגיעו בפועל','מתוכם ילדים','רגילים פנויים','רזרבה שנפתחה','מצב','יושבים','נספרו פיזית','פער מול הקליטה','שעת ספירה'],
+    ...C.order.map(x => [x.t.name, x.t.closed ? 'שולחן רזרבה' : 'רגיל', x.t.seats, x.t.reserve, x.occ, x.arr, x.arrK, x.free, x.res, ST[x.status], x.list.filter(g => occOf(g)).map(g => `${g.name} (${occOf(g)})`).join(', '), x.t.pc ?? '', x.t.pc === null ? '' : x.gap, x.t.pc === null ? '' : hm(x.t.pcAt)]), [], ['סה"כ', '', C.order.reduce((s, x) => s + x.t.seats, 0), C.order.reduce((s, x) => s + x.t.reserve, 0), C.order.reduce((s, x) => s + x.occ, 0), C.order.reduce((s, x) => s + x.arr, 0), '', T.free, T.resChairs, '', '', T.pcT ? T.pc : '', T.pcT ? T.pc - T.pcArr : '']], [16,14,14,14,10,12,12,13,14,16,60,12,15,12]);
   add('רזרבות שנפתחו', [['שולחן','סוג','מנות רזרבה שנפתחו','הגיעו בפועל בשולחן','יושבים'], ...(opened.length ? opened.map(x => [x.t.name, x.t.closed ? 'שולחן רזרבה שלם' : 'כיסאות רזרבה', x.res, x.arr, x.list.filter(g => occOf(g)).map(g => `${g.name} (${occOf(g)})`).join(', ')]) : [['לא נפתחו רזרבות']])], [18,18,20,20,60]);
   const p = n => String(n).padStart(2, '0');
   return {X, wb, name:`yashvanon-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}.xlsx`};
@@ -1834,6 +1997,145 @@ async function demo() {
   write({tables, guests, 'map/els':HALL_ELS, 'map/bg':'hall', 'map/size':10, 'config/commitment':null, 'config/demo':true}, 'נטענו נתוני דמו: 25 רשומות, 28 שולחנות', {bulk:true});
   filters.in = 'wait'; setTab('in');
 }
+// ביטול הגעה בלי לגעת בשולחן, ברשימה או בסטטוס האישור
+const pcWipe = (ch, t) => { delete pcDraft[t.id]; if (t.pc !== null) for (const k of ['pc', 'pcAt', 'pcArr']) ch[`tables/${t.id}/${k}`] = null; };
+const NOARR = {arrived:0, arrK:0, released:false, at:0};
+function arrResetAll() {
+  const ch = {};
+  for (const x of C.order) { if (x.t.opened) ch[`tables/${x.t.id}/opened`] = false; pcWipe(ch, x.t); }
+  for (const g of Object.values(S.guests)) if (g.arrived || g.released) Object.assign(ch, gch(g.id, NOARR));
+  if (Object.keys(ch).length) write(ch, 'סימוני ההגעה אופסו', {bulk:true}); else toast('אין סימוני הגעה לאפס');
+}
+async function resetArr() {
+  if (!reqOnline()) return;
+  if (!C.tot.pcT && !Object.values(S.guests).some(g => g.arrived || g.released)) return toast('אין סימוני הגעה לאפס');
+  if (await ask({title:'לאפס את כל ההגעות ל-0?', cls:'danger', html:`<p>${people(C.tot.arrived)} יחזרו ל"טרם הגיעו", בכל המכשירים.${C.tot.pcT ? ' גם הספירות הפיזיות יימחקו.' : ''}</p><p>השולחנות, השיבוצים והרשימה לא ישתנו.</p>`, buttons:[{v:'', t:'ביטול'}, {v:'y', t:'כן, אפס הגעות', c:'go'}]})) arrResetAll();
+}
+async function unseat(d) {
+  let g = S.guests[d.id]; if (!g?.table || !reqOnline()) return;
+  const from = g.table, lab = tLabel(S.tables[from].name);
+  let reset = false;
+  if (g.arrived) {
+    const v = await ask({title:`להסיר את ${esc(g.name)} מ${esc(lab)}?`, cls:'amber', html:`<p>כבר סומנה הגעה של ${people(g.arrived)}.</p>`, buttons:[{v:'reset', t:'הסר ואפס את ההגעה', c:'p'}, {v:'keep', t:'הסר, אבל השאר כנקלט'}, {v:'', t:'ביטול'}]});
+    if (!v) return;
+    g = S.guests[d.id]; if (g?.table !== from) return toast('האורח כבר הועבר ממכשיר אחר');
+    reset = v === 'reset';
+  }
+  write(gch(g.id, {table:'', ...(reset ? NOARR : {})}), `${g.name} הוסר מ${lab}`);
+}
+async function clearT(d) {
+  const x = C.T[d.id]; if (!x?.list.length || !reqOnline()) return;
+  const lab = tLabel(x.t.name);
+  if (!await ask({title:`לפנות את ${esc(lab)}?`, cls:'amber', html:`<p>${x.list.length === 1 ? 'רשומה אחת תחזור' : x.list.length + ' רשומות יחזרו'} ל"ללא שולחן"${x.arr ? `, וההגעה של ${people(x.arr)} תאופס` : ''}. שאר השולחנות לא ישתנו.</p>`, buttons:[{v:'y', t:'כן, פנה שולחן', c:'red'}, {v:'', t:'ביטול'}]})) return;
+  const now = C.T[d.id]; if (!now) return;
+  const ch = {};
+  for (const g of now.list) Object.assign(ch, gch(g.id, {table:'', ...(g.arrived ? NOARR : {})}));
+  pcWipe(ch, now.t);
+  if (now.t.opened) ch[`tables/${d.id}/opened`] = false;
+  if (Object.keys(ch).length) write(ch, `${lab} פונה`);
+}
+/* ---------- נקודות שחזור ---------- */
+let snaps = {};
+function listenSnaps() { api.onValue(api.ref(db, 'snapshots/index'), s => { snaps = s.val() || {}; requestRender(); if (sheet?.snaps) drawSnaps(); }, () => setTimeout(listenSnaps, 15000)); }
+const clone = o => JSON.parse(JSON.stringify(o ?? null));
+// קוד הכניסה לא נכנס לגיבוי, ושחזור לא משנה אותו
+function snapData(orig) {
+  const d = clone(R) || {}; if (d.config) delete d.config.pin;
+  if (orig) for (const g of Object.values(d.guests || {})) g.originalTable = g.table || null;
+  return d;
+}
+const snapMeta = (label, pre) => ({at:Date.now(), label, pre:!!pre, guests:Object.keys(S.guests).length, ppl:Object.values(S.guests).reduce((s, g) => s + occOf(g), 0), tables:C.order.length, arrived:C.tot.arrived});
+function saveSnap(label, pre, data = snapData(pre)) {
+  const id = uid('s'), meta = snapMeta(label, pre);
+  pending++; renderSync();
+  const done = api.update(api.ref(db, 'snapshots'), {['index/' + id]:meta, ['data/' + id]:data}).finally(() => { pending--; renderSync(); });
+  return {id, meta, data, done};
+}
+function saveJSON(meta, data) {
+  const p = n => String(n).padStart(2, '0'), t = new Date(meta.at), a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([JSON.stringify({app:'yashvanon', v:1, meta, data, ...(bg ? {mapbg:bg} : {})})], {type:'application/json'}));
+  a.href = url; a.download = `yashvanon-backup-${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}.json`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+async function snapSave() {
+  if (!reqOnline()) return;
+  if (emptyDB() && !C.order.length) return toast('אין עדיין נתונים לגבות');
+  const v = await ask({title:'שמירת נקודת שחזור', html:'<p>עותק מלא יישמר בענן, וקובץ JSON יירד למכשיר. הקובץ כולל שמות וטלפונים.</p>', buttons:[{v:'pre', t:'לפני האירוע: שמור גם שולחן מקורי לכל אורח', c:'p'}, {v:'reg', t:'נקודת שחזור רגילה'}, {v:'', t:'ביטול'}]});
+  if (!v) return;
+  const pre = v === 'pre', x = saveSnap(pre ? 'לפני האירוע' : 'ידנית', pre);
+  saveJSON(x.meta, x.data);
+  if (pre) write(Object.fromEntries(Object.values(S.guests).map(g => [`guests/${g.id}/originalTable`, g.table || null])), 'שולחן מקורי', {undo:false, quiet:true});
+  toast(online ? 'קובץ הגיבוי ירד. שומר בענן…' : 'קובץ הגיבוי ירד. השמירה בענן תושלם כשהחיבור יחזור.');
+  x.done.then(() => toast('נקודת השחזור נשמרה בענן, והקובץ ירד'), () => toast('השמירה בענן נכשלה. קובץ הגיבוי ירד למכשיר.', {err:true}));
+}
+function drawSnaps() {
+  const l = Object.entries(snaps).filter(([id, m]) => /^[\w-]+$/.test(id) && m?.at).sort((a, b) => b[1].at - a[1].at);
+  put($('sb'), `<button class="btn full" data-act="snapPick">שחזור מקובץ JSON במכשיר</button><div class="sect">נקודות שמורות בענן</div>` + (l.map(([id, m]) => `<div class="snap"><b>${new Date(m.at).toLocaleString('he-IL', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'})} · ${esc(m.label)}</b><small>${int(m.guests)} רשומות · ${int(m.tables)} שולחנות · ${int(m.arrived)} נקלטו</small><div class="row" style="margin-top:7px"><button class="btn sm p" data-act="snapLoad" data-id="${id}">שחזר</button><button class="btn sm" data-act="snapGet" data-id="${id}">הורד קובץ</button><button class="btn sm redo" data-act="snapDel" data-id="${id}">מחק</button></div></div>`).join('') || '<div class="empty">עוד לא נשמרו נקודות שחזור.</div>'));
+}
+function snapList() { if (!reqOnline()) return; openSheet('שחזור מגיבוי', '', drawSnaps); sheet.snaps = true; drawSnaps(); }
+async function snapFetch(id) {
+  if (!online) { toast('צריך חיבור לאינטרנט כדי לקרוא נקודת שחזור מהענן', {err:true}); return null; }
+  toast('קורא את נקודת השחזור…');
+  try { const s = await api.get(api.ref(db, 'snapshots/data/' + id)); if (s.val()) { $('toast').innerHTML = ''; return s.val(); } toast('נקודת השחזור ריקה או נמחקה', {err:true}); } catch { toast('לא הצלחנו לקרוא מהענן', {err:true}); }
+  return null;
+}
+// מוודא שהמבנה תקין לפני שנוגעים בנתונים
+function checkBackup(d) {
+  const okMap = o => o === undefined || o === null || (typeof o === 'object' && Object.entries(o).every(([k, v]) => /^[\w-]{1,80}$/.test(k) && v && typeof v === 'object'));
+  if (!d || typeof d !== 'object' || (!d.guests && !d.tables) || !okMap(d.guests) || !okMap(d.tables) || !okMap(d.map?.els)) return null;
+  const n = normalize(d), g = Object.keys(n.guests).length, t = Object.keys(n.tables).length;
+  return g || t ? {n, g, t, arr:Object.values(n.guests).reduce((s, x) => s + x.arrived, 0)} : null;
+}
+async function restore(d, when, newBg) {
+  const c = checkBackup(d); if (!c) return toast('הקובץ לא נראה כמו גיבוי תקין של ישבנון. שום דבר לא השתנה.', {err:true});
+  if (!reqOnline()) return;
+  if (!await ask({title:'לשחזר את הגיבוי?', cls:'amber', html:`<p><b>${esc(when)}</b></p><p>בגיבוי: ${c.g} רשומות, ${c.t} שולחנות, ${people(c.arr)} שנקלטו.<br>עכשיו: ${Object.keys(S.guests).length} רשומות, ${C.order.length} שולחנות, ${people(C.tot.arrived)} שנקלטו.</p>`, buttons:[{v:'y', t:'המשך', c:'p'}, {v:'', t:'ביטול'}]})) return;
+  if (!await ask({title:'אישור אחרון', cls:'danger', html:'<p>כל הנתונים הנוכחיים יוחלפו בכל המכשירים, כולל כל מה שנקלט מאז הגיבוי.</p><p>המצב הנוכחי יישמר קודם כנקודת שחזור, כדי שתוכל לחזור אליו.</p>', buttons:[{v:'', t:'לא, השאר הכל'}, {v:'y', t:'כן, שחזר עכשיו', c:'go'}]})) return;
+  if (!reqOnline()) return;
+  if (!emptyDB() || C.order.length) {
+    try { await Promise.race([saveSnap('אוטומטי, לפני שחזור').done, new Promise((_, no) => setTimeout(no, 12000))]); }
+    catch { return toast('לא הצלחנו לשמור קודם את המצב הנוכחי, ולכן השחזור לא בוצע. בדוק את החיבור.', {err:true}); }
+  }
+  const ch = {guests:d.guests || null, tables:d.tables || null, map:d.map || null};
+  for (const k of new Set([...Object.keys(R.config || {}), ...Object.keys(d.config || {})])) if (k !== 'pin' && /^\w+$/.test(k)) ch['config/' + k] = d.config?.[k] ?? null;
+  for (const k in pcDraft) delete pcDraft[k];
+  closeSheet();
+  try { write(clone(ch), `שוחזר גיבוי: ${when}`, {bulk:true}); } catch { return toast('הקובץ מכיל נתונים שלא ניתן לשמור. שום דבר לא השתנה.', {err:true}); }
+  if (newBg && !bg) saveBg(newBg);
+}
+$('snapFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let j; try { j = JSON.parse(await f.text()); } catch { return toast('הקובץ לא תקין או שאינו קובץ גיבוי', {err:true}); }
+  if (j?.app !== 'yashvanon') return toast('זה לא קובץ גיבוי של ישבנון', {err:true});
+  const m = j.mapbg, okBg = m && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(m.img) && m.w > 0 && m.h > 0;
+  await restore(j.data, 'קובץ מ-' + new Date(+j.meta?.at || f.lastModified).toLocaleString('he-IL'), okBg ? {img:m.img, w:+m.w, h:+m.h} : null);
+});
+
+/* ---------- דף חירום להדפסה ---------- */
+function printSheet() {
+  if (emptyDB() && !C.order.length) return toast('אין עדיין נתונים להדפסה');
+  closeSheet();
+  const T = C.tot, all = sorted(), exp = all.reduce((s, g) => s + occOf(g), 0), qty = g => occOf(g) || '0', kid = g => occOf(g) && g.kids ? ` (${g.kids} ילד${g.kids > 1 ? 'ים' : ''})` : '';
+  const stats = [['רשומות', all.length], ['מקומות שמורים', exp], ['נקלטו', T.arrived], ['כיסאות רגילים', T.regular], ['רגילים פנויים', T.free], ['ללא שולחן', T.unassigned], ['התחייבות', T.commit], ...(T.pcT ? [['נספרו פיזית', T.pc]] : [])];
+  let L = '';
+  const idx = all.map(g => {
+    const c = norm(g.name)[0]?.toUpperCase() || '#', head = c !== L ? `<div class="pl">${esc(c)}</div>` : ''; L = c;
+    const nt = [g.wc && 'כיסא גלגלים', g.rsvp === 'no' ? 'לא מגיע' : g.released ? 'שוחרר' : g.rsvp !== 'yes' && RSVP[g.rsvp], g.arrived && 'הגיעו ' + g.arrived, oneLine(g.notes)].filter(Boolean).join(' · ');
+    return head + `<div class="pr"><b>☐ ${esc(g.name)}</b><span>${qty(g)}</span><span><b>${esc(S.tables[g.table]?.name || '-')}</b></span><i>${esc(nt)}</i></div>`;
+  }).join('');
+  const hd = '<div class="pr"><span style="text-align:start">שם אורח</span><span>כמות</span><span>שולחן</span><span style="text-align:start">הערות</span></div>', now = new Date().toLocaleString('he-IL', {day:'numeric', month:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit'});
+  $('print').innerHTML = `<div class="pbar"><button class="btn p" data-act="printGo">הדפס / שמור כ-PDF</button><button class="btn" data-act="printClose">סגור</button></div>
+  <div class="pp" id="pp1"><h1>${esc(S.config.title || 'ישבנון')} · דף חירום</h1><div>${BRAND} · הופק ${now}</div><div class="ps">${stats.map(([l, v]) => `<span>${l}: <b>${v}</b></span>`).join('')}</div>
+  <div class="pt">${[...C.order].sort((a, b) => cmp(a.t.name, b.t.name)).map(x => `<div><h3>${esc(tLabel(x.t.name))}<span>${x.occ}/${x.t.seats}${x.t.reserve ? '+' + x.t.reserve : ''}${x.t.closed ? ' רזרבה' : ''}</span></h3>${x.list.filter(g => occOf(g)).sort((a, b) => cmp(a.name, b.name)).map(g => `<p><span>${esc(g.name)}${g.wc ? ' (כ"ג)' : ''}</span><b>${occOf(g)}</b></p>`).join('') || '<p>&nbsp;</p>'}</div>`).join('')}</div></div>
+  <div class="pp idx" id="pp2"><h2>אינדקס אורחים לפי א'-ב' · ${all.length} רשומות</h2><div class="prh">${hd}${hd}</div><div class="cols">${idx}</div></div>`;
+  $('print').hidden = false; document.body.classList.add('printing'); $('print').scrollTop = 0;
+  // מקטין את הגופן בעמוד השולחנות עד שהכל נכנס לעמוד A4 אחד
+  const p = $('pp1'), max = p.offsetWidth / 190 * 274;
+  for (let f = 10; f >= 6.5; f -= .25) { p.style.setProperty('--pf', f + 'pt'); if (p.offsetHeight <= max) break; }
+  const z = Math.min(1, innerWidth / (p.offsetWidth + 90)); for (const e of [p, $('pp2')]) e.style.zoom = z;
+}
+function printClose() { $('print').hidden = true; $('print').innerHTML = ''; document.body.classList.remove('printing'); }
+
 async function wipe() {
   if (!reqOnline()) return;
   const n = Object.keys(S.guests).length, arr = C.tot.arrived;
@@ -1842,12 +2144,12 @@ async function wipe() {
   if (!what) return;
   const txt = {guests:`יימחקו ${n} רשומות מוזמנים. השולחנות, הכיסאות וסידור המפה יישארו.`, arr:`יאופס סימון ההגעה של ${people(arr)}. הרשימה והשיבוץ יישארו.`, all:`יימחקו ${n} רשומות, ${C.order.length} שולחנות וסידור המפה. יישארו קוד הכניסה, שם האירוע ותמונת הסקיצה אם הועלתה.`}[what];
   if (!await ask({title:'אישור אחרון', cls:'danger', html:`<p>${txt}</p>`, buttons:[{v:'', t:'לא, השאר הכל'}, {v:'y', t:'כן, אפס עכשיו', c:'go'}]})) return;
-  let ch = {}, label = 'סימוני ההגעה אופסו';
-  const shut = () => { for (const x of C.order) if (x.t.opened) ch[`tables/${x.t.id}/opened`] = false; };
-  if (what === 'arr') { shut(); for (const g of Object.values(S.guests)) if (g.arrived || g.released) Object.assign(ch, gch(g.id, {arrived:0, arrK:0, released:false, at:0})); }
-  else if (what === 'guests') { shut(); Object.assign(ch, {guests:null, 'config/demo':null}); label = 'המוזמנים נמחקו, המפה נשארה'; }
+  if (what === 'arr') return arrResetAll();
+  let ch = {}, label;
+  const shut = () => { for (const x of C.order) { if (x.t.opened) ch[`tables/${x.t.id}/opened`] = false; pcWipe(ch, x.t); } };
+  if (what === 'guests') { shut(); Object.assign(ch, {guests:null, 'config/demo':null}); label = 'המוזמנים נמחקו, המפה נשארה'; }
   else { ch = {guests:null, tables:null, map:null, 'config/demo':null, 'config/commitment':null, 'config/defSeats':null}; label = 'כל הנתונים נמחקו'; }
-  if (Object.keys(ch).length) write(ch, label, {bulk:true}); else toast('אין סימוני הגעה לאפס');
+  write(ch, label, {bulk:true});
 }
 
 /* ---------- פעולות ---------- */
@@ -1860,7 +2162,18 @@ const ACT = {
   filter:d => { filters[d.k] = d.v; limits[d.k] = 60; $('tab-' + d.k).scrollTop = 0; requestRender(); },
   clearq:d => { $(d.q).value = ''; limits.in = limits.prep = 60; requestRender(); $(d.q).focus(); },
   more:d => { limits[d.k] += 100; requestRender(); },
-  close:closeSheet, undo, hideBig, demo, wipe,
+  pcStep:d => { const x = C.T[d.id]; if (!x) return; pcDraft[d.id] = Math.min(99, Math.max(0, (pcDraft[d.id] ?? x.t.pc ?? x.arr) + +d.d)); render(); },
+  pcSave:d => { const x = C.T[d.id]; if (!x || !reqOnline()) return; const n = pcDraft[d.id] ?? x.t.pc ?? x.arr; delete pcDraft[d.id]; write({[`tables/${d.id}/pc`]:n, [`tables/${d.id}/pcAt`]:Date.now(), [`tables/${d.id}/pcArr`]:x.arr}, `${tLabel(x.t.name)}: נספרו ${n}`); },
+  pcClear:d => { const x = C.T[d.id], ch = {}; if (!x || !reqOnline()) return; pcWipe(ch, x.t); if (Object.keys(ch).length) write(ch, `נמחקה הספירה: ${tLabel(x.t.name)}`); },
+  lateT:d => { seat.late = seat.late === d.id ? '' : d.id; drawRecs(); }, lateRel,
+  toOrig:async d => { const g = S.guests[d.id], t = g && S.tables[g.originalTable]; if (t && await commit(gch(g.id, {table:t.id}), `${g.name} → ${tLabel(t.name)}`, {gid:g.id})) closeSheet(); },
+  snapSave, snapList, printSheet, printClose, printGo:() => window.print(),
+  snapPick:() => $('snapFile').click(),
+  snapLoad:async d => { const m = snaps[d.id], v = await snapFetch(d.id); if (v) await restore(v, `${new Date(m.at).toLocaleString('he-IL')} · ${m.label}`); },
+  snapGet:async d => { const m = snaps[d.id], v = await snapFetch(d.id); if (v) saveJSON(m, v); },
+  snapDel:async d => { if (reqOnline() && await ask({title:'למחוק את נקודת השחזור?', html:'<p>אי אפשר לבטל את המחיקה.</p>', buttons:[{v:'y', t:'מחק', c:'red'}, {v:'', t:'ביטול'}]})) api.update(api.ref(db, 'snapshots'), {['index/' + d.id]:null, ['data/' + d.id]:null}).catch(() => toast('המחיקה נכשלה', {err:true})); },
+  close:closeSheet, undo, hideBig, demo, wipe, resetArr, unseat, clearT,
+  arrCancel:d => { const g = S.guests[d.id]; if (g) return patchGuest(d.id, NOARR, `בוטלה ההגעה: ${g.name}`); },
   modal:d => closeModal(d.v),
   checkin:d => checkin(d.id),
   arrAll:d => arriveAll(d.id),
@@ -2057,14 +2370,14 @@ document.addEventListener('change', e => {
   // דחייה קצרה כדי שלחיצה על כפתור מיד אחרי הקלדה לא תלך לאיבוד
   setTimeout(() => { if (W && sheet) W.wiwi ? drawWiwi() : drawWizard(); }, pressing ? 250 : 0);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (modalDone) closeModal(''); else if (!$('big').hidden) hideBig(); else if (sheet) closeSheet(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (modalDone) closeModal(''); else if (!$('print').hidden) printClose(); else if (!$('big').hidden) hideBig(); else if (sheet) closeSheet(); } });
 // כפתור "חזרה" בטלפון סוגר חלון במקום לצאת מהאפליקציה
 let guarded = false;
 const armBack = () => { if (!guarded) { guarded = true; history.pushState({app:1}, ''); } };
 addEventListener('pointerup', armBack);
 addEventListener('popstate', () => {
   guarded = false;
-  if (modalDone) closeModal(''); else if (!$('big').hidden) hideBig(); else if (sheet) closeSheet(); else if (tab !== 'in') setTab('in'); else return;
+  if (modalDone) closeModal(''); else if (!$('print').hidden) printClose(); else if (!$('big').hidden) hideBig(); else if (sheet) closeSheet(); else if (tab !== 'in') setTab('in'); else return;
   armBack();
 });
 addEventListener('beforeunload', e => { if (pending) { e.preventDefault(); e.returnValue = ''; } });
